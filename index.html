@@ -2,91 +2,70 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>PaisaMap — see where your money went</title>
-<meta name="description" content="Upload your bank or PhonePe statement and see where your money went: every month, the whole year, small spends, repeats and how much you can save. Free. Read on your phone only.">
-<meta property="og:title" content="PaisaMap">
-<meta property="og:description" content="See where every rupee went. Free, and your statement never leaves your phone.">
-<meta property="og:image" content="https://paisamap.online/og.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PaisaMap — free tools that save you money and time</title>
+<meta name="description" content="Free, simple tools for everyday India: forms, money, safety. Everything runs on your phone. Nothing you type is uploaded or saved.">
+<meta property="og:title" content="PaisaMap — free tools that save you money and time">
+<meta property="og:description" content="Free tools for everyday India. Nothing you type leaves your phone.">
+<meta property="og:image" content="https://paisamap.online/money/og.png">
 <meta property="og:url" content="https://paisamap.online/">
-<meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f2f7f3">
 <link rel="icon" href="icon-192.png">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/style.css?v=12">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
-<script type="module" src="assets/app.js?v=12"></script>
-<script type="module" src="assets/motion.js?v=12"></script>
-<script data-goatcounter="https://paisamap.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<style>
+@font-face{font-family:"Bricolage";src:url(fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--sea:#f2f7f3;--card:#fff;--route:#0b8f68;--ink:#10261d;--fog:#5b7366;--line:rgba(16,38,29,.10);--gold:#f5a524}
+*{box-sizing:border-box}
+html{background:var(--sea)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.55 "Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 60% at 80% -10%,#d4f2e2 0,transparent 60%),var(--sea);-webkit-text-size-adjust:100%}
+main{max-width:680px;margin:0 auto;padding:28px 18px 40px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.01em}
+.brand img{width:34px;height:34px;border-radius:9px}
+h1{font-size:clamp(32px,8.5vw,48px);line-height:1.05;letter-spacing:-.03em;margin:30px 0 12px;font-weight:800}
+h1 em{font-style:normal;color:var(--route)}
+.lead{color:var(--fog);font-size:18px;margin:0 0 14px;max-width:38ch}
+.safe{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:600;color:var(--route);background:#e3f4ea;border-radius:99px;padding:7px 13px}
+.grid{display:grid;gap:12px;margin:28px 0 8px}
+@media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+.tool{display:flex;gap:14px;align-items:flex-start;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);
+  border-radius:22px;padding:18px;box-shadow:0 1px 0 rgba(16,38,29,.04);transition:transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.tool:hover,.tool:focus-visible{transform:translateY(-2px);box-shadow:0 10px 24px rgba(16,38,29,.08)}
+.em{font-size:28px;line-height:1;width:52px;height:52px;flex:none;display:grid;place-items:center;border-radius:15px;background:#e3f4ea}
+.tool h2{margin:0 0 3px;font-size:18px;letter-spacing:-.01em}
+.tool p{margin:0;color:var(--fog);font-size:14.5px;line-height:1.45}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--route);margin-bottom:4px}
+.new{color:#8a5a00;background:#fff1d6;border-radius:6px;padding:1px 6px;margin-left:6px}
+.more{color:var(--fog);font-size:14.5px;margin:18px 0 0}
+footer{color:var(--fog);font-size:13px;margin-top:36px;border-top:1px solid var(--line);padding-top:16px}
+footer a,.more a{color:var(--route)}
+:focus-visible{outline:2px solid var(--route);outline-offset:3px;border-radius:8px}
+</style>
 </head>
 <body>
 <main>
-  <div id="home">
-    <header class="top">
-      <span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z" fill="#0b8f68"/><circle cx="12" cy="9" r="3" fill="#ffffff"/></svg>PaisaMap</span>
-      <span class="safe">🔒 stays on your phone</span>
-    </header>
-
-    <section class="hero-map" aria-label="Your money's route through a month">
-      <svg id="route" viewBox="0 0 360 230" role="img" aria-label="A coin travelling from salary to food, travel, shopping and bills">
-        <defs>
-          <linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfe9db"/><stop offset="1" stop-color="#cfe9db" stop-opacity="0"/></linearGradient><linearGradient id="lg2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#d9f0e3"/><stop offset="1" stop-color="#d9f0e3" stop-opacity="0"/></linearGradient>
-          <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="rgba(16,38,29,.06)" stroke-width="1"/></pattern>
-        </defs>
-        <rect width="360" height="230" fill="url(#grid)"/>
-        <path class="land" fill="url(#lg)" d="M-10 170 C40 140 70 190 120 165 S210 120 250 150 S330 175 380 140 L380 230 L-10 230Z"/>
-        <path class="land l2" fill="url(#lg2)" d="M-10 40 C30 60 60 20 110 35 S180 70 220 45 S300 15 380 40 L380 0 L-10 0Z"/>
-        <path id="trail" class="trail" d="M30 118 C70 60 110 70 128 104 S170 168 205 126 S250 52 290 88 S330 150 338 172"/>
-        <g class="pin" data-at="0.02" transform="translate(30 118)"><g class="pp"><circle r="15"/><text y="5">💰</text><text class="pl" y="31">salary</text></g></g>
-        <g class="pin" data-at="0.27" transform="translate(128 104)"><g class="pp"><circle r="15"/><text y="5">🍔</text><text class="pl" y="31">food</text></g></g>
-        <g class="pin" data-at="0.5" transform="translate(205 126)"><g class="pp"><circle r="15"/><text y="5">🛺</text><text class="pl" y="31">travel</text></g></g>
-        <g class="pin" data-at="0.74" transform="translate(290 88)"><g class="pp"><circle r="15"/><text y="5">🛍️</text><text class="pl" y="-22">shopping</text></g></g>
-        <g class="pin" data-at="0.98" transform="translate(338 172)"><g class="pp"><circle r="15"/><text y="5">🧾</text><text class="pl" y="31">bills</text></g></g>
-        <g id="coin"><circle r="9"/><text y="3.6">₹</text></g>
-      </svg>
-    </section>
-
-    <section class="intro">
-      <h1>Where did your money go?</h1>
-      <p>Upload your bank or PhonePe statement. PaisaMap shows every month, the whole year, the small spends that add up, and how much you can save.</p>
-    </section>
-
-    <label id="drop" class="upload">
-      <input id="file" type="file" accept=".pdf,.csv,.xls,.xlsx,application/pdf,text/csv" multiple hidden>
-      <span class="up-ic" aria-hidden="true">↑</span>
-      <span><b>Upload your statement</b><small>PDF, Excel or CSV</small></span>
-    </label>
-    <button id="demo" class="ghost">See it with sample data</button>
-    <p id="status" class="status" role="status"></p>
-    <section id="help" class="card help" hidden></section>
-    <p class="lock">Your statement is read on this phone. Nothing is uploaded or saved.</p>
-
-    <section class="legend" aria-label="What you'll see">
-      <h2>What you get</h2>
-      <ul>
-        <li><span>📈</span><b>Every month</b>how much went out, and the costliest month</li>
-        <li><span>🪙</span><b>Small spends</b>your ₹20–₹100 payments, added up</li>
-        <li><span>🔁</span><b>Repeats</b>subscriptions and bills that come back every month</li>
-        <li><span>🚦</span><b>Monthly limits</b>a warning at 80%, and when you cross it</li>
-        <li><span>💰</span><b>Your plan</b>what to cut, and what you save in a year</li>
-      </ul>
-    </section>
-
-    <section class="how">
-      <h2>Getting your statement</h2>
-      <details><summary>PhonePe</summary><p>PhonePe → <b>History</b> → <b>Download statement</b> (top right) → pick the months. It arrives by email as a PDF; the password is usually in that email.</p></details>
-      <details><summary>Your bank (SBI, HDFC, ICICI, Axis…)</summary><p>Net banking or the bank app → <b>Accounts</b> → <b>Statement</b> → choose dates → download as <b>Excel/CSV</b> (best) or PDF.</p></details>
-      <details><summary>Google Pay or Paytm</summary><p>These pay from your bank account, so your <b>bank statement</b> already has every payment.</p></details>
-    </section>
-    <p class="foot">Made by <a href="https://www.instagram.com/maddiee.makess/">@maddiee.makess</a>. Free. Not financial advice.<br>We count visits without cookies or personal data. Your statement is never part of that. <a href="privacy.html">Privacy</a></p>
-  </div>
-
-  <div id="result" hidden>
-    <header class="top"><span class="logo"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7z" fill="#0b8f68"/><circle cx="12" cy="9" r="3" fill="#ffffff"/></svg>PaisaMap</span><button id="again" class="small-btn">New statement</button></header>
-    <div id="result-body"></div>
-  </div>
+  <div class="brand"><img src="icon-192.png" alt="">PaisaMap</div>
+  <h1>Free tools that save you <em>money</em> and <em>time</em>.</h1>
+  <p class="lead">Simple tools for everyday India — forms, money, safety. A new one every week.</p>
+  <span class="safe">🔒 Everything runs on your phone. Nothing you type is uploaded or saved.</span>
+  <div class="grid" id="tools"></div>
+  <p class="more">More coming every Wednesday and Saturday. Follow <a href="https://www.instagram.com/maddiee.makess/">@maddiee.makess</a> to see them first.</p>
+  <footer>Built with Claude for <a href="https://www.instagram.com/maddiee.makess/">@maddiee.makess</a> · free · nothing saved · <a href="privacy.html">Privacy</a></footer>
 </main>
+<script>
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+fetch('tools.json', { cache: 'no-store' }).then(r => r.json()).then(list => {
+  list.sort((a, b) => (b.added || '').localeCompare(a.added || ''));
+  const week = Date.now() - 8 * 864e5;
+  document.getElementById('tools').innerHTML = list.map(t => `
+    <a class="tool" href="/${esc(t.slug)}/">
+      <span class="em">${esc(t.emoji || '🛠️')}</span>
+      <span><span class="tag">${esc(t.tag || 'Tool')}${new Date(t.added) > week ? '<span class="new">New</span>' : ''}</span>
+      <h2>${esc(t.name)}</h2><p>${esc(t.line)}</p></span>
+    </a>`).join('');
+}).catch(() => { document.getElementById('tools').innerHTML = '<a class="tool" href="/money/"><span class="em">🧾</span><span><h2>Money Map</h2><p>See where your money went.</p></span></a>'; });
+// retire the old app's service worker on this path (the old app now lives at /money/)
+if ('serviceWorker' in navigator) navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => { if (new URL(r.scope).pathname === '/') r.unregister(); }));
+</script>
 </body>
 </html>
