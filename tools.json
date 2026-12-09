@@ -1,5 +1,13 @@
 [
  {
+  "slug": "photo-kb",
+  "emoji": "📸",
+  "name": "Form Photo Resizer",
+  "line": "Photo or signature for exam and job forms in the exact pixels and KB (like 200×230 px, 20–50 KB), with a white background.",
+  "tag": "Forms",
+  "added": "2026-12-09"
+ },
+ {
   "slug": "money",
   "emoji": "🧾",
   "name": "Money Map",

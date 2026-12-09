@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Form Photo Resizer — exact pixels & KB, free | PaisaMap</title>
+<meta name="description" content="Resize your photo or signature for exam and job forms: exact pixels, exact KB (like 200×230 px, 20–50 KB), crop, white background. Runs on your phone. Nothing is uploaded.">
+<meta property="og:title" content="Form Photo Resizer — exact pixels & KB, free">
+<meta property="og:description" content="Photo or signature for any form, in the exact size. Nothing leaves your phone.">
+<meta property="og:image" content="https://paisamap.online/money/og.png">
+<meta property="og:url" content="https://paisamap.online/photo-kb/">
+<meta name="theme-color" content="#f2f7f3">
+<link rel="icon" href="/icon-192.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--sea:#f2f7f3;--card:#fff;--route:#0b8f68;--ink:#10261d;--fog:#5b7366;--line:rgba(16,38,29,.10);--gold:#f5a524;--mint:#e3f4ea;--red:#c8323a}
+*{box-sizing:border-box}
+html{background:var(--sea)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 "Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 50% at 80% -10%,#d4f2e2 0,transparent 60%),var(--sea);-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+a{color:var(--route)}
+.back{display:inline-block;font-weight:700;text-decoration:none;font-size:15px;padding:6px 0}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 8px;font-weight:800}
+h1 em{font-style:normal;color:var(--route)}
+.lead{color:var(--fog);margin:0 0 12px;font-size:17px}
+.safe{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:650;color:var(--route);background:var(--mint);border-radius:14px;padding:8px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 1px 0 rgba(16,38,29,.04)}
+.step{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--route);margin:0 0 8px}
+h2{font-size:19px;margin:0 0 10px;letter-spacing:-.01em}
+.presets{display:grid;gap:8px}
+.preset{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;text-align:left;font:inherit;color:inherit;background:#f7faf8;border:2px solid var(--line);border-radius:16px;padding:12px 14px;cursor:pointer}
+.preset b{display:block;font-size:16px}
+.preset small{color:var(--fog);font-size:13.5px}
+.preset .spec{font-weight:800;color:var(--route);font-size:13.5px;white-space:nowrap;text-align:right}
+.preset[aria-pressed=true]{border-color:var(--route);background:var(--mint)}
+.custom{display:none;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.custom.on{display:grid}
+label.f{display:flex;flex-direction:column;font-size:13.5px;font-weight:650;color:var(--fog);gap:4px}
+input[type=number],select{font:inherit;font-size:17px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:9px 10px;background:#fff;width:100%}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:16px;padding:15px;cursor:pointer;text-decoration:none}
+.btn.main{background:var(--route);color:#fff}
+.btn.soft{background:var(--mint);color:var(--route)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:8px}
+.row .btn{flex:1}
+#pick{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.stage{position:relative;margin:4px auto 10px;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:6px;overflow:hidden;box-shadow:0 0 0 2px var(--route),0 8px 24px rgba(16,38,29,.12);background:#fff;cursor:grab}
+.stage canvas{display:block;width:100%;height:100%}
+.hint{text-align:center;color:var(--fog);font-size:13.5px;margin:0 0 10px}
+.ctl{display:grid;gap:10px;margin-top:6px}
+.ctl label{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px;font-size:15px;font-weight:650}
+input[type=range]{width:100%;accent-color:var(--route)}
+.tog{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px}
+.tog input{width:22px;height:22px;accent-color:var(--route)}
+.sub{color:var(--fog);font-size:13px;font-weight:500;margin:-4px 0 0 32px}
+.result{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}
+.result img{max-width:130px;max-height:170px;border:1px solid var(--line);border-radius:6px;background:#fff;image-rendering:auto}
+.checks{list-style:none;margin:0;padding:0;font-size:15px;display:grid;gap:4px}
+.checks li::before{content:"✓ ";color:var(--route);font-weight:800}
+.checks li.bad::before{content:"✗ ";color:var(--red)}
+.checks li.bad{color:var(--red)}
+.big{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1}
+.note{font-size:13.5px;color:var(--fog);margin:10px 0 0}
+.empty{color:var(--fog);font-size:15px;margin:0}
+details{font-size:14.5px;color:var(--fog)}
+details summary{cursor:pointer;font-weight:700;color:var(--ink)}
+footer{color:var(--fog);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+:focus-visible{outline:2px solid var(--route);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← All free tools</a>
+  <h1>Form photo in the <em>exact size</em>.</h1>
+  <p class="lead">Photo or signature for exam and job forms — exact pixels, exact KB, cropped, with a clean white background.</p>
+  <span class="safe">🔒 Your photo never leaves your phone. Nothing is uploaded or saved.</span>
+
+  <section class="card" aria-labelledby="s1">
+    <p class="step">Step 1</p>
+    <h2 id="s1">What does your form ask for?</h2>
+    <div class="presets" id="presets"></div>
+    <div class="custom" id="custom">
+      <label class="f">Width (px)<input type="number" id="cw" inputmode="numeric" min="20" max="3000" value="350"></label>
+      <label class="f">Height (px)<input type="number" id="ch" inputmode="numeric" min="20" max="3000" value="450"></label>
+      <label class="f">Min size (KB)<input type="number" id="cmin" inputmode="numeric" min="0" max="5000" value="20"></label>
+      <label class="f">Max size (KB)<input type="number" id="cmax" inputmode="numeric" min="1" max="5000" value="100"></label>
+      <label class="f" style="grid-column:1/-1">It's a<select id="ckind"><option value="photo">Photo</option><option value="sign">Signature</option></select></label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <p class="step">Step 2</p>
+    <h2 id="s2">Choose your photo</h2>
+    <input type="file" id="pick" accept="image/*">
+    <div class="row">
+      <label class="btn main" for="pick" id="pickBtn" role="button" tabindex="0">📷 Choose photo</label>
+    </div>
+    <p class="note" id="srcInfo">Use a clear photo against a plain, light wall. For a signature, sign in black ink on white paper and take a straight photo.</p>
+  </section>
+
+  <section class="card" aria-labelledby="s3" id="fitCard" hidden>
+    <p class="step">Step 3</p>
+    <h2 id="s3">Drag to fit the box</h2>
+    <div class="stage" id="stage"><canvas id="view"></canvas></div>
+    <p class="hint" id="hint">Drag to move · slider to zoom</p>
+    <div class="ctl">
+      <label>Zoom<input type="range" id="zoom" min="1" max="4" step="0.01" value="1"></label>
+      <div class="row"><button class="btn soft" id="rot" type="button">↻ Rotate</button><button class="btn soft" id="reset" type="button">Reset</button></div>
+      <div id="photoOpts">
+        <label class="tog"><input type="checkbox" id="whiten" checked> Whiten the background</label>
+        <p class="sub">Works best on a plain, light wall. Turn it off if it eats into hair or clothes.</p>
+        <label style="margin-top:8px">Strength<input type="range" id="wstr" min="8" max="70" step="1" value="32"></label>
+      </div>
+      <div id="signOpts" hidden>
+        <label class="tog"><input type="checkbox" id="clean" checked> Clean it up (white paper, dark ink)</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="s4">
+    <p class="step">Step 4</p>
+    <h2 id="s4">Your file</h2>
+    <div id="out"><p class="empty">Choose a photo above and it appears here, already in the right size.</p></div>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>Where do these sizes come from?</summary>
+      <p>The bank presets (photo 200 × 230 px, 20–50 KB; signature 140 × 60 px, 10–20 KB) are the sizes in
+      <a href="https://ippbonline.bank.in/documents/20133/133019/1762777396948.pdf" rel="noopener">IPPB's online application guidelines</a> (Nov 2025),
+      the same IBPS-style rules most bank forms use. Checked 9 Dec 2026.</p>
+      <p>Every exam can change its rules, so always check the size in <b>your</b> form's notice and use “Custom” if it's different.
+      SSC now takes your photo live through its own app, so for SSC you only upload the signature.</p>
+      <p>How it hits the size: the photo is drawn at the exact pixels, then saved as JPG at the highest quality that stays under the max.
+      If a tiny image comes out below the minimum KB, invisible padding is added inside the file (the picture doesn't change).</p>
+    </details>
+  </section>
+
+  <footer>Built with Claude for <a href="https://www.instagram.com/maddiee.makess/">@maddiee.makess</a> · free · nothing saved · <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+(() => {
+'use strict';
+const PRESETS = [
+  { id: 'bank-photo', name: 'Bank exam photo', sub: 'IBPS-style forms', w: 200, h: 230, min: 20, max: 50, kind: 'photo' },
+  { id: 'bank-sign', name: 'Bank exam signature', sub: 'IBPS-style forms', w: 140, h: 60, min: 10, max: 20, kind: 'sign' },
+  { id: 'custom', name: 'Custom size', sub: 'Type the size from your form', kind: 'photo' }
+];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let preset = PRESETS[0], img = null, rot = 0, zoom = 1, cx = 0.5, cy = 0.5, outURL = null, job = 0;
+
+// ---------- step 1: presets ----------
+$('presets').innerHTML = PRESETS.map(p => `<button type="button" class="preset" data-id="${p.id}" aria-pressed="false">
+  <span><b>${esc(p.name)}</b><small>${esc(p.sub)}</small></span>
+  <span class="spec">${p.w ? `${p.w} × ${p.h} px<br>${p.min}–${p.max} KB` : 'your numbers'}</span></button>`).join('');
+const spec = () => {
+  if (preset.id !== 'custom') return preset;
+  const n = (id, d) => { const v = parseFloat($(id).value); return isFinite(v) ? v : d; };
+  const w = Math.round(Math.min(3000, Math.max(20, n('cw', 350)))), h = Math.round(Math.min(3000, Math.max(20, n('ch', 450))));
+  let mn = Math.max(0, n('cmin', 0)), mx = Math.max(1, n('cmax', 100)); if (mn > mx) mn = 0;
+  return { w, h, min: mn, max: mx, kind: $('ckind').value };
+};
+const choose = id => {
+  preset = PRESETS.find(p => p.id === id) || PRESETS[0];
+  document.querySelectorAll('.preset').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === preset.id));
+  $('custom').classList.toggle('on', preset.id === 'custom');
+  layout(); refresh();
+};
+$('presets').addEventListener('click', e => { const b = e.target.closest('.preset'); if (b) choose(b.dataset.id); });
+['cw', 'ch', 'cmin', 'cmax', 'ckind'].forEach(id => $(id).addEventListener('input', () => { layout(); refresh(); }));
+
+// ---------- step 2: load ----------
+$('pickBtn').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('pick').click(); } });
+$('pick').addEventListener('change', async e => {
+  const f = e.target.files && e.target.files[0]; if (!f) return;
+  try {
+    let bmp;
+    try { bmp = await createImageBitmap(f, { imageOrientation: 'from-image' }); }
+    catch (_) { bmp = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = URL.createObjectURL(f); }); }
+    img = bmp; rot = 0; resetFit();
+    $('srcInfo').textContent = `Loaded: ${img.width} × ${img.height} px, ${fmtKB(f.size)}. Now fit it in the box below.`;
+    $('pickBtn').textContent = '📷 Choose another photo';
+    $('fitCard').hidden = false; layout(); refresh();
+    $('fitCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } catch (err) { $('srcInfo').textContent = "Couldn't open that file. Try a JPG or PNG photo."; }
+});
+const fmtKB = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : (b / 1024).toFixed(1) + ' KB';
+
+// ---------- step 3: fit (crop box with the form's shape) ----------
+const srcW = () => rot % 2 ? img.height : img.width, srcH = () => rot % 2 ? img.width : img.height;
+const resetFit = () => { zoom = 1; cx = 0.5; cy = spec().kind === 'photo' ? 0.45 : 0.5; $('zoom').value = 1; };
+// crop rectangle in rotated-source pixels
+const cropRect = () => {
+  const s = spec(), ar = s.w / s.h, W = srcW(), H = srcH();
+  let cw = W, ch = W / ar; if (ch > H) { ch = H; cw = H * ar; }
+  cw /= zoom; ch /= zoom;
+  let x = cx * W - cw / 2, y = cy * H - ch / 2;
+  x = Math.max(0, Math.min(W - cw, x)); y = Math.max(0, Math.min(H - ch, y));
+  cx = (x + cw / 2) / W; cy = (y + ch / 2) / H;
+  return { x, y, w: cw, h: ch };
+};
+// draw the rotated source crop into ctx at (0,0,dw,dh), downscaling in halves for a sharp small image
+const drawCrop = (ctx, dw, dh) => {
+  const r = cropRect();
+  let src = rotated(), sx = r.x, sy = r.y, sw = r.w, sh = r.h;
+  while (sw > dw * 2.2 && sh > dh * 2.2) {
+    const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(sw / 2)); c.height = Math.max(1, Math.round(sh / 2));
+    const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(src, sx, sy, sw, sh, 0, 0, c.width, c.height);
+    src = c; sx = 0; sy = 0; sw = c.width; sh = c.height;
+  }
+  ctx.imageSmoothingQuality = 'high'; ctx.drawImage(src, sx, sy, sw, sh, 0, 0, dw, dh);
+};
+let rotCache = null;
+const rotated = () => {
+  if (!rot) return img;
+  if (rotCache && rotCache.rot === rot && rotCache.img === img) return rotCache.c;
+  const c = document.createElement('canvas'); c.width = srcW(); c.height = srcH(); const x = c.getContext('2d');
+  x.translate(c.width / 2, c.height / 2); x.rotate(rot * Math.PI / 2); x.drawImage(img, -img.width / 2, -img.height / 2);
+  rotCache = { rot, img, c }; return c;
+};
+const layout = () => {
+  const s = spec(), st = $('stage'); const maxW = Math.min(st.parentElement.clientWidth - 8, 300), maxH = 340;
+  let w = maxW, h = w * s.h / s.w; if (h > maxH) { h = maxH; w = h * s.w / s.h; }
+  st.style.width = Math.round(w) + 'px'; st.style.height = Math.round(h) + 'px';
+  $('photoOpts').hidden = s.kind !== 'photo'; $('signOpts').hidden = s.kind !== 'sign';
+};
+const view = () => {
+  if (!img) return; const c = $('view'), st = $('stage'), dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(st.clientWidth * dpr), h = Math.round(st.clientHeight * dpr); if (!w || !h) return;
+  c.width = w; c.height = h; const x = c.getContext('2d'); drawCrop(x, w, h);
+  if (spec().kind === 'photo') { x.save(); x.strokeStyle = 'rgba(255,255,255,.85)'; x.setLineDash([6 * dpr, 6 * dpr]); x.lineWidth = 2 * dpr;
+    x.beginPath(); x.ellipse(w / 2, h * 0.42, w * 0.25, h * 0.27, 0, 0, Math.PI * 2); x.stroke(); x.restore(); }
+};
+// drag
+let drag = null;
+$('stage').addEventListener('pointerdown', e => { if (!img) return; drag = { x: e.clientX, y: e.clientY, cx, cy }; $('stage').setPointerCapture(e.pointerId); $('stage').style.cursor = 'grabbing'; });
+$('stage').addEventListener('pointermove', e => {
+  if (!drag) return; const r = cropRect(), st = $('stage');
+  const k = r.w / st.clientWidth;
+  cx = drag.cx - (e.clientX - drag.x) * k / srcW(); cy = drag.cy - (e.clientY - drag.y) * k / srcH();
+  view(); refresh(true);
+});
+const endDrag = () => { if (drag) { drag = null; $('stage').style.cursor = ''; refresh(); } };
+$('stage').addEventListener('pointerup', endDrag); $('stage').addEventListener('pointercancel', endDrag);
+$('zoom').addEventListener('input', e => { zoom = parseFloat(e.target.value) || 1; view(); refresh(true); });
+$('zoom').addEventListener('change', () => refresh());
+$('rot').addEventListener('click', () => { rot = (rot + 1) % 4; view(); refresh(); });
+$('reset').addEventListener('click', () => { resetFit(); view(); refresh(); });
+['whiten', 'wstr', 'clean'].forEach(id => $(id).addEventListener('change', () => refresh()));
+$('wstr').addEventListener('input', () => refresh(true));
+
+// ---------- image fixes ----------
+// whiten a plain background: flood-fill from the border over pixels close to the border's colour
+const whitenBg = (ctx, w, h, tol) => {
+  const d = ctx.getImageData(0, 0, w, h), p = d.data, n = w * h;
+  const border = []; for (let x = 0; x < w; x++) border.push(x, (h - 1) * w + x); for (let y = 0; y < h; y++) border.push(y * w, y * w + w - 1);
+  // background colour = median of the top + side border pixels (the bottom is usually clothes)
+  const top = border.filter(i => i < w * Math.ceil(h * 0.7)); const med = k => { const a = top.map(i => p[i * 4 + k]).sort((m, n2) => m - n2); return a[a.length >> 1]; };
+  const bg = [med(0), med(1), med(2)];
+  if ((bg[0] + bg[1] + bg[2]) / 3 < 90) return false;   // dark background: leave it alone
+  const dist = i => { const o = i * 4; return Math.hypot(p[o] - bg[0], p[o + 1] - bg[1], p[o + 2] - bg[2]); };
+  const T = tol * 2.2, mask = new Uint8Array(n), q = new Int32Array(n); let qh = 0, qt = 0;
+  for (const i of border) if (!mask[i] && dist(i) < T) { mask[i] = 1; q[qt++] = i; }
+  while (qh < qt) { const i = q[qh++], x = i % w, y = (i / w) | 0;
+    if (x > 0) chk(i - 1); if (x < w - 1) chk(i + 1); if (y > 0) chk(i - w); if (y < h - 1) chk(i + w); }
+  function chk(j) { if (!mask[j] && dist(j) < T) { mask[j] = 1; q[qt++] = j; } }
+  for (let i = 0; i < n; i++) {
+    const o = i * 4;
+    if (mask[i]) { p[o] = p[o + 1] = p[o + 2] = 255; continue; }
+    // soften the edge: pixels touching the background and close to it get blended toward white
+    const x = i % w, y = (i / w) | 0;
+    const nb = (x > 0 && mask[i - 1]) || (x < w - 1 && mask[i + 1]) || (y > 0 && mask[i - w]) || (y < h - 1 && mask[i + w]);
+    if (nb) { const a = Math.max(0, Math.min(1, 1 - (dist(i) - T) / T)) * 0.6; for (let k = 0; k < 3; k++) p[o + k] = p[o + k] + (255 - p[o + k]) * a; }
+  }
+  ctx.putImageData(d, 0, 0); return true;
+};
+// signature: grey levels → paper pure white, ink dark
+const cleanSign = (ctx, w, h) => {
+  const d = ctx.getImageData(0, 0, w, h), p = d.data, n = w * h, g = new Float32Array(n), hist = new Uint32Array(256);
+  for (let i = 0; i < n; i++) { const v = 0.299 * p[i * 4] + 0.587 * p[i * 4 + 1] + 0.114 * p[i * 4 + 2]; g[i] = v; hist[v | 0]++; }
+  // Otsu threshold
+  let sum = 0; for (let i = 0; i < 256; i++) sum += i * hist[i];
+  let sB = 0, wB = 0, best = 0, thr = 128; for (let i = 0; i < 256; i++) { wB += hist[i]; if (!wB) continue; const wF = n - wB; if (!wF) break; sB += i * hist[i]; const mB = sB / wB, mF = (sum - sB) / wF, v = wB * wF * (mB - mF) ** 2; if (v > best) { best = v; thr = i; } }
+  const hi = Math.min(250, thr + 25), lo = Math.max(0, thr - 70);
+  for (let i = 0; i < n; i++) { const t = Math.max(0, Math.min(1, (g[i] - lo) / (hi - lo))); const v = Math.round(255 * t * t); const o = i * 4; p[o] = p[o + 1] = p[o + 2] = v; }
+  ctx.putImageData(d, 0, 0);
+};
+
+// ---------- encode to the KB range ----------
+const toBlob = (c, q) => new Promise(res => c.toBlob(b => res(b), 'image/jpeg', q));
+const padJpeg = async (blob, target) => {
+  // add JPEG comment segments (FF FE) after the start marker; viewers ignore them, the picture is unchanged
+  const buf = new Uint8Array(await blob.arrayBuffer()); let need = target - buf.length; if (need <= 0) return blob;
+  const segs = []; while (need > 0) { const len = Math.min(65533, Math.max(2, need - 2)); const s = new Uint8Array(len + 2); s[0] = 0xFF; s[1] = 0xFE; s[2] = (len >> 8) & 255; s[3] = len & 255; s.fill(0x20, 4); segs.push(s); need -= s.length; }
+  return new Blob([buf.subarray(0, 2), ...segs, buf.subarray(2)], { type: 'image/jpeg' });
+};
+const encode = async (c, s) => {
+  const maxB = Math.floor(s.max * 1000) - 200;           // stricter of 1 KB = 1000 or 1024 bytes, small safety margin
+  const minB = Math.ceil(s.min * 1024) + 200;
+  const padTo = Math.min(maxB, Math.max(minB, Math.round((s.min + (s.max - s.min) * 0.3) * 1024)));   // aim well inside the range, not on its edge
+  let lo = 0.05, hi = 0.97, best = null, bq = 0;
+  const top = await toBlob(c, hi);
+  if (top.size <= maxB) { best = top; bq = hi; }
+  else {
+    for (let i = 0; i < 9; i++) { const m = (lo + hi) / 2, b = await toBlob(c, m); if (b.size <= maxB) { best = b; bq = m; lo = m; } else hi = m; }
+    if (!best) { const b = await toBlob(c, 0.05); if (b.size <= maxB) { best = b; bq = 0.05; } else return { blob: b, q: 0.05, tooBig: true }; }
+  }
+  let padded = false;
+  if (s.min > 0 && best.size < minB && minB <= maxB) { best = await padJpeg(best, padTo); padded = true; }
+  return { blob: best, q: bq, padded };
+};
+
+// ---------- make + show the file ----------
+let timer = 0;
+const refresh = (soon) => { if (!img) return; clearTimeout(timer); timer = setTimeout(make, soon ? 220 : 30); };
+const make = async () => {
+  const my = ++job, s = spec(); view();
+  const c = document.createElement('canvas'); c.width = s.w; c.height = s.h; const x = c.getContext('2d', { willReadFrequently: true });
+  x.fillStyle = '#fff'; x.fillRect(0, 0, s.w, s.h); drawCrop(x, s.w, s.h);
+  let fixNote = '';
+  if (s.kind === 'photo' && $('whiten').checked) { if (!whitenBg(x, s.w, s.h, +$('wstr').value)) fixNote = 'Background looks dark, so it was left as it is.'; }
+  if (s.kind === 'sign' && $('clean').checked) cleanSign(x, s.w, s.h);
+  const r = await encode(c, s); if (my !== job) return;
+  if (outURL) URL.revokeObjectURL(outURL); outURL = URL.createObjectURL(r.blob);
+  const kb = r.blob.size / 1024, inRange = !r.tooBig && r.blob.size <= s.max * 1000 && r.blob.size >= s.min * 1024;
+  const name = `${s.kind === 'sign' ? 'signature' : 'photo'}_${s.w}x${s.h}_${Math.round(kb)}KB.jpg`;
+  $('out').innerHTML = `<div class="result">
+      <img src="${outURL}" alt="Your resized ${s.kind === 'sign' ? 'signature' : 'photo'}" width="${s.w}" height="${s.h}" style="width:${Math.min(130, s.w)}px;height:auto">
+      <div><div class="big" id="kb">${kb.toFixed(1)} KB</div>
+      <ul class="checks">
+        <li>${s.w} × ${s.h} px exactly</li>
+        <li class="${inRange ? '' : 'bad'}">${inRange ? 'Inside' : 'Outside'} ${s.min}–${s.max} KB</li>
+        <li>JPG file</li>
+      </ul></div></div>
+    <p class="note">${r.tooBig ? "Even at the lowest quality it's over the limit. Ask for fewer pixels in Custom." : r.padded ? 'It was tiny, so invisible padding was added to reach the minimum KB. The picture is the same.' : `Saved at ${Math.round(r.q * 100)}% quality, the best that fits.`} ${esc(fixNote)}</p>
+    <div class="row" style="margin-top:12px"><a class="btn main" id="dl" href="${outURL}" download="${name}">⬇ Download ${esc(name)}</a></div>`;
+};
+window.addEventListener('resize', () => { layout(); view(); });
+choose('bank-photo');
+})();
+</script>
+</body>
+</html>
