@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghar Kharcha — what will your house really cost? Free estimator | PaisaMap</title>
+<meta name="description" content="House construction cost estimator for India: pick your city, area per floor, floors and finish. Get a total range, a per-floor split and the costs people forget. Runs on your phone, nothing saved.">
+<meta property="og:title" content="Ghar Kharcha — what will your house really cost?">
+<meta property="og:description" content="City + sq ft + floors + finish → a real cost range, per floor, with the hidden costs. Free, nothing leaves your phone.">
+<meta property="og:image" content="https://paisamap.online/money/og.png">
+<meta property="og:url" content="https://paisamap.online/ghar-kharcha/">
+<meta name="theme-color" content="#f2f7f3">
+<link rel="icon" href="/icon-192.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--sea:#f2f7f3;--card:#fff;--route:#0b8f68;--ink:#10261d;--fog:#5b7366;--line:rgba(16,38,29,.10);--gold:#f5a524;--mint:#e3f4ea;--red:#c8323a}
+*{box-sizing:border-box}
+html{background:var(--sea)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 "Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 50% at 80% -10%,#d4f2e2 0,transparent 60%),var(--sea);-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+a{color:var(--route)}
+.back{display:inline-block;font-weight:700;text-decoration:none;font-size:15px;padding:6px 0}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 8px;font-weight:800}
+h1 em{font-style:normal;color:var(--route)}
+.lead{color:var(--fog);margin:0 0 12px;font-size:17px}
+.safe{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:650;color:var(--route);background:var(--mint);border-radius:14px;padding:8px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 1px 0 rgba(16,38,29,.04)}
+.step{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--route);margin:0 0 8px}
+h2{font-size:19px;margin:0 0 10px;letter-spacing:-.01em}
+label.f{display:flex;flex-direction:column;font-size:14px;font-weight:650;color:var(--fog);gap:4px;margin-bottom:12px}
+input[type=number],select{font:inherit;font-size:17px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff;width:100%}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.seg.three{grid-template-columns:1fr}
+.opt{font:inherit;color:inherit;background:#f7faf8;border:2px solid var(--line);border-radius:14px;padding:10px 8px;cursor:pointer;font-weight:750;font-size:16px;text-align:center}
+.seg.three .opt{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 14px;gap:10px}
+.opt small{display:block;color:var(--fog);font-size:13px;font-weight:500}
+.opt .r{font-weight:800;color:var(--route);font-size:13.5px;white-space:nowrap}
+.opt[aria-pressed=true]{border-color:var(--route);background:var(--mint)}
+.lbl{font-size:14px;font-weight:650;color:var(--fog);margin:2px 0 6px}
+.hintline{font-size:13.5px;color:var(--fog);margin:-6px 0 10px}
+.res{background:var(--ink);color:#fff;border:0}
+.res .step{color:#8fe0bd}
+.big{font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:2px 0 4px}
+.big span{color:#8fe0bd}
+.res .sub{color:#b9cfc4;font-size:14.5px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+td:last-child{text-align:right;font-weight:750;white-space:nowrap;padding-left:10px}
+.card:not(.res) td{border-top:1px solid var(--line)}
+.plan{background:var(--gold);color:var(--ink);border-radius:16px;padding:12px 14px;margin-top:12px}
+.plan b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.plan small{font-size:13.5px;font-weight:600}
+.tog{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;margin:8px 0 2px}
+.tog input{width:22px;height:22px;accent-color:var(--route)}
+.bars{display:grid;gap:10px}
+.bar .t{display:flex;justify-content:space-between;font-size:14.5px;font-weight:650}
+.bar .t span:last-child{color:var(--fog);font-weight:600;white-space:nowrap;padding-left:8px}
+.track{height:12px;background:var(--mint);border-radius:8px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--route);border-radius:8px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:16px;padding:15px;cursor:pointer;text-decoration:none;background:var(--route);color:#fff;margin-top:14px}
+.note{font-size:13.5px;color:var(--fog);margin:10px 0 0}
+details{font-size:14.5px;color:var(--fog)}
+details summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details li{margin:4px 0}
+footer{color:var(--fog);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+:focus-visible{outline:2px solid var(--route);outline-offset:3px;border-radius:8px}
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="/">← All free tools</a>
+  <h1>What will your house <em>really</em> cost?</h1>
+  <p class="lead">Pick your city, size, floors and finish. Get a cost range, a per-floor split, and the costs most families forget to plan for.</p>
+  <span class="safe">🔒 Runs on your phone. Nothing you type is sent or saved.</span>
+
+  <section class="card" aria-labelledby="s1">
+    <p class="step">Step 1</p>
+    <h2 id="s1">Where and how big?</h2>
+    <label class="f">City
+      <select id="city"></select>
+    </label>
+    <label class="f">Built-up area per floor (sq ft)
+      <input type="number" id="area" inputmode="numeric" min="100" max="20000" step="10" value="1000">
+    </label>
+    <p class="hintline">Built-up area is the covered area of one floor, walls included. A 30×40 plot is 1,200 sq ft of land; the house on it is usually less.</p>
+    <p class="lbl">Floors</p>
+    <div class="seg" id="floors" role="group" aria-label="Floors"></div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <p class="step">Step 2</p>
+    <h2 id="s2">What kind of finish?</h2>
+    <div class="seg three" id="finish" role="group" aria-label="Finish"></div>
+  </section>
+
+  <section class="card res" aria-labelledby="s3" aria-live="polite">
+    <p class="step">Your estimate</p>
+    <h2 id="s3" class="sr" style="position:absolute;left:-9999px">Your estimate</h2>
+    <div class="big" id="total">—</div>
+    <p class="sub" id="totalSub"></p>
+    <table id="perFloor"></table>
+    <div class="plan" id="plan"></div>
+    <label class="tog" style="color:#fff"><input type="checkbox" id="interiors"> Add interiors (modular kitchen, wardrobes)</label>
+  </section>
+
+  <section class="card" aria-labelledby="s4">
+    <p class="step">Don't forget</p>
+    <h2 id="s4">Costs that aren't in the per sq ft rate</h2>
+    <table id="extras"></table>
+    <p class="note">Contractors often quote only the per sq ft rate. Ask what it leaves out before you sign.</p>
+  </section>
+
+  <section class="card" aria-labelledby="s5">
+    <p class="step">Where the money goes</p>
+    <h2 id="s5">Typical split of the build cost</h2>
+    <div class="bars" id="bars"></div>
+    <p class="note">Shares are typical ranges, not your contractor's bill. ₹ shown at the middle of your estimate.</p>
+    <button class="btn" id="share" type="button">📤 Share this estimate</button>
+    <p class="note" id="shareMsg" hidden></p>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>How this works & sources (checked 12 Dec 2026)</summary>
+      <ul>
+        <li>Per sq ft rates by city and finish: <a href="https://www.jkcement.com/blog/construction-budgeting/construction-cost-per-sq-ft-india-2026/" rel="noopener">JK Cement, "Construction cost per sq ft in India 2026"</a> (Dec 2025). "Other city" uses its all-India ranges.</li>
+        <li>Contingency 10–15%, taxes &amp; fees 3–5%, interiors 25–40% extra: same JK Cement guide.</li>
+        <li>Split (materials 50–60%, labour 25–30%, contractor overheads 8–15%): <a href="https://www.ambujahelp.in/blogs/how-much-does-it-cost-to-build-a-house-in-india-in-2026-a-comprehensive-breakdown" rel="noopener">Ambuja Cement, "Cost to build a house in India in 2026"</a> (Apr 2026).</li>
+        <li>Total = built-up area × floors × rate range. Each floor uses the same rate; contractors may charge more on the ground floor (foundation) or top floor (roof).</li>
+        <li>Not included: land, approvals/plan fees, borewell, compound wall, sump, furniture. Rates change with cement and steel prices and site conditions. This is a planning range, not a quote.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>Built with Claude for <a href="https://www.instagram.com/maddiee.makess/">@maddiee.makess</a> · free · nothing saved · <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+(() => {
+'use strict';
+// ₹ per sq ft [low, high] for basic / standard / premium. Source: JK Cement 2026 guide (see "How this works").
+const CITIES = [
+  { id: 'hyd', name: 'Hyderabad', r: { basic: [1200, 1800], standard: [1600, 2500], premium: [2400, 3800] } },
+  { id: 'blr', name: 'Bengaluru', r: { basic: [1400, 2000], standard: [1800, 2800], premium: [2500, 4200] } },
+  { id: 'chn', name: 'Chennai', r: { basic: [1400, 2100], standard: [1700, 2500], premium: [2600, 4000] } },
+  { id: 'pune', name: 'Pune', r: { basic: [1200, 1600], standard: [1600, 2300], premium: [2200, 3500] } },
+  { id: 'del', name: 'Delhi NCR', r: { basic: [1600, 2300], standard: [2200, 3000], premium: [3000, 4500] } },
+  { id: 'mum', name: 'Mumbai', r: { basic: [2200, 2800], standard: [2700, 3800], premium: [3500, 5000] } },
+  { id: 'other', name: 'Other city / town (all-India range)', r: { basic: [1200, 1400], standard: [1500, 2200], premium: [2500, 4500] } }
+];
+const FINISH = [
+  { id: 'basic', name: 'Basic', sub: 'Simple tiles, local fittings, plain paint' },
+  { id: 'standard', name: 'Standard', sub: 'Vitrified tiles, branded fittings — most families' },
+  { id: 'premium', name: 'Premium', sub: 'Granite/marble, premium fittings, false ceiling' }
+];
+const FLOORS = [1, 2, 3, 4];
+const FLOOR_NAMES = ['Ground floor', 'First floor', 'Second floor', 'Third floor'];
+const SPLIT = [
+  { name: 'Materials (cement, steel, bricks, sand, tiles…)', lo: 50, hi: 60 },
+  { name: 'Labour', lo: 25, hi: 30 },
+  { name: 'Contractor overheads & margin', lo: 8, hi: 15 }
+];
+const $ = id => document.getElementById(id);
+const state = { city: CITIES[0], floors: 2, finish: 'standard' };
+
+function inr(n) { return Math.round(n).toLocaleString('en-IN'); }
+function money(n) {
+  if (n >= 1e7) return '₹' + (n / 1e7).toFixed(2).replace(/\.?0+$/, '') + ' crore';
+  if (n >= 1e5) return '₹' + (n / 1e5).toFixed(1).replace(/\.0$/, '') + ' lakh';
+  return '₹' + inr(n);
+}
+function range(lo, hi) {
+  const both = lo >= 1e5 && hi >= 1e5 && (lo < 1e7) === (hi < 1e7);
+  if (both && hi < 1e7) return '₹' + (lo / 1e5).toFixed(1).replace(/\.0$/, '') + '–' + (hi / 1e5).toFixed(1).replace(/\.0$/, '') + ' lakh';
+  return money(lo) + ' – ' + money(hi);
+}
+
+function buildControls() {
+  const sel = $('city');
+  CITIES.forEach(c => { const o = document.createElement('option'); o.value = c.id; o.textContent = c.name; sel.appendChild(o); });
+  sel.addEventListener('change', () => { state.city = CITIES.find(c => c.id === sel.value); renderFinish(); calc(); });
+  const fl = $('floors');
+  FLOORS.forEach(n => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt'; b.dataset.n = n;
+    b.innerHTML = (n === 1 ? 'G' : 'G+' + (n - 1)) + '<small>' + n + (n === 1 ? ' floor' : ' floors') + '</small>';
+    b.addEventListener('click', () => { state.floors = n; mark(fl, b); calc(); });
+    fl.appendChild(b);
+    if (n === state.floors) b.setAttribute('aria-pressed', 'true'); else b.setAttribute('aria-pressed', 'false');
+  });
+  $('area').addEventListener('input', calc);
+  $('interiors').addEventListener('change', calc);
+  $('share').addEventListener('click', share);
+  renderFinish();
+}
+function mark(group, btn) { group.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === btn ? 'true' : 'false')); }
+function renderFinish() {
+  const g = $('finish'); g.innerHTML = '';
+  FINISH.forEach(f => {
+    const r = state.city.r[f.id];
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'opt';
+    b.setAttribute('aria-pressed', f.id === state.finish ? 'true' : 'false');
+    b.innerHTML = '<span>' + f.name + '<small>' + f.sub + '</small></span><span class="r">₹' + inr(r[0]) + '–' + inr(r[1]) + '/sq ft</span>';
+    b.addEventListener('click', () => { state.finish = f.id; mark(g, b); calc(); });
+    g.appendChild(b);
+  });
+}
+
+let last = null;
+function calc() {
+  const area = Math.max(0, Math.min(20000, parseFloat($('area').value) || 0));
+  const [rl, rh] = state.city.r[state.finish];
+  const sq = area * state.floors;
+  if (!sq) {
+    $('total').textContent = '—';
+    $('totalSub').textContent = 'Type the built-up area per floor.';
+    $('perFloor').innerHTML = ''; $('plan').innerHTML = ''; $('extras').innerHTML = ''; $('bars').innerHTML = '';
+    last = null; return;
+  }
+  const lo = sq * rl, hi = sq * rh;
+  const intl = $('interiors').checked;
+  const iLo = intl ? lo * 0.25 : 0, iHi = intl ? hi * 0.40 : 0;
+  $('total').innerHTML = range(lo, hi).replace('₹', '<span>₹</span>');
+  $('totalSub').textContent = inr(sq) + ' sq ft built-up · ' + (state.floors === 1 ? 'G' : 'G+' + (state.floors - 1)) + ' · ' +
+    FINISH.find(f => f.id === state.finish).name + ' · ' + state.city.name.replace(/ \(.*\)/, '') + ' @ ₹' + inr(rl) + '–' + inr(rh) + '/sq ft';
+  let rows = '';
+  for (let i = 0; i < state.floors; i++) rows += '<tr><td>' + FLOOR_NAMES[i] + ' · ' + inr(area) + ' sq ft</td><td>' + range(area * rl, area * rh) + '</td></tr>';
+  if (intl) rows += '<tr><td>Interiors (+25–40%)</td><td>' + range(iLo, iHi) + '</td></tr>';
+  $('perFloor').innerHTML = rows;
+  const bLo = lo + iLo, bHi = hi + iHi;
+  const pLo = bLo * 1.13, pHi = bHi * 1.20; // + contingency 10–15% + taxes/fees 3–5%
+  $('plan').innerHTML = '<small>Plan your money for</small><b>' + range(pLo, pHi) + '</b><small>build cost + 10–15% buffer + 3–5% taxes &amp; fees</small>';
+  $('extras').innerHTML =
+    '<tr><td>Contingency buffer (10–15%)</td><td>' + range(bLo * 0.10, bHi * 0.15) + '</td></tr>' +
+    '<tr><td>Taxes &amp; statutory fees (3–5%)</td><td>' + range(bLo * 0.03, bHi * 0.05) + '</td></tr>' +
+    (intl ? '' : '<tr><td>Interiors, if you want them (25–40%)</td><td>' + range(lo * 0.25, hi * 0.40) + '</td></tr>') +
+    '<tr><td>Land, plan approval, borewell, sump, compound wall</td><td>not included</td></tr>';
+  const mid = (lo + hi) / 2;
+  $('bars').innerHTML = SPLIT.map(s =>
+    '<div class="bar"><div class="t"><span>' + s.name + '</span><span>' + s.lo + '–' + s.hi + '%</span></div>' +
+    '<div class="track"><i style="width:' + ((s.lo + s.hi) / 2) + '%"></i></div>' +
+    '<div class="note" style="margin:3px 0 0">about ' + range(mid * s.lo / 100, mid * s.hi / 100) + '</div></div>').join('');
+  last = { area, sq, lo, hi, pLo, pHi };
+}
+
+async function share() {
+  if (!last) return;
+  const fl = state.floors === 1 ? 'G' : 'G+' + (state.floors - 1);
+  const text = 'My ' + fl + ' house (' + inr(last.sq) + ' sq ft, ' + FINISH.find(f => f.id === state.finish).name.toLowerCase() + ', ' +
+    state.city.name.replace(/ \(.*\)/, '') + ') ≈ ' + range(last.lo, last.hi) + ' to build. Plan for ' + range(last.pLo, last.pHi) + '. Check yours free:';
+  const url = 'https://paisamap.online/ghar-kharcha/';
+  const msg = $('shareMsg');
+  try {
+    if (navigator.share) { await navigator.share({ title: 'Ghar Kharcha', text, url }); return; }
+    await navigator.clipboard.writeText(text + ' ' + url);
+    msg.textContent = 'Copied. Paste it in WhatsApp.'; msg.hidden = false;
+  } catch (e) {
+    if (e && e.name === 'AbortError') return;
+    msg.textContent = text + ' ' + url; msg.hidden = false;
+  }
+}
+
+buildControls();
+calc();
+})();
+</script>
+</body>
+</html>

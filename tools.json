@@ -1,5 +1,13 @@
 [
  {
+  "slug": "ghar-kharcha",
+  "emoji": "🏠",
+  "name": "Ghar Kharcha",
+  "line": "Building a house? Pick your city, sq ft, floors and finish, and see the real cost range, per floor, with the costs people forget.",
+  "tag": "Home",
+  "added": "2026-12-12"
+ },
+ {
   "slug": "photo-kb",
   "emoji": "📸",
   "name": "Form Photo Resizer",
