@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>No-Cost EMI Truth — what "0% EMI" really costs you | PaisaMap</title>
+<meta name="description" content="Is no-cost EMI really free? Type the price, months, interest rate and processing fee: see the GST on interest, the fee and the cash discount you give up. Also a normal EMI calculator. Runs on your phone.">
+<meta property="og:title" content="No-Cost EMI Truth — is it really free?">
+<meta property="og:description" content="See the GST, processing fee and lost cash discount hiding inside a 'no-cost' EMI. Free, nothing leaves your phone.">
+<meta property="og:image" content="https://paisamap.online/money/og.png">
+<meta property="og:url" content="https://paisamap.online/emi-truth/">
+<meta name="theme-color" content="#f2f7f3">
+<link rel="icon" href="/icon-192.png">
+<link rel="preload" href="/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Bricolage";src:url(/fonts/bricolage.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--sea:#f2f7f3;--card:#fff;--route:#0b8f68;--ink:#10261d;--fog:#5b7366;--line:rgba(16,38,29,.10);--gold:#f5a524;--mint:#e3f4ea;--red:#c8323a}
+*{box-sizing:border-box}
+html{background:var(--sea)}
+body{margin:0;min-height:100vh;color:var(--ink);font:16px/1.5 "Bricolage",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(120% 50% at 80% -10%,#d4f2e2 0,transparent 60%),var(--sea);-webkit-text-size-adjust:100%}
+main{max-width:560px;margin:0 auto;padding:18px 16px 40px}
+a{color:var(--route)}
+.back{display:inline-block;font-weight:700;text-decoration:none;font-size:15px;padding:6px 0}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.05;letter-spacing:-.03em;margin:14px 0 8px;font-weight:800}
+h1 em{font-style:normal;color:var(--route)}
+.lead{color:var(--fog);margin:0 0 12px;font-size:17px}
+.safe{display:inline-flex;gap:8px;align-items:center;font-size:14px;font-weight:650;color:var(--route);background:var(--mint);border-radius:14px;padding:8px 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;margin:16px 0;box-shadow:0 1px 0 rgba(16,38,29,.04)}
+.step{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--route);margin:0 0 8px}
+h2{font-size:19px;margin:0 0 10px;letter-spacing:-.01em}
+label.f{display:flex;flex-direction:column;font-size:14px;font-weight:650;color:var(--fog);gap:4px;margin-bottom:12px}
+input[type=number],select{font:inherit;font-size:17px;color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 11px;background:#fff;width:100%}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#e3eee7;border-radius:16px;padding:5px;margin:16px 0 0}
+.tab{font:inherit;font-weight:800;font-size:16px;border:0;border-radius:12px;padding:11px;background:transparent;color:var(--fog);cursor:pointer}
+.tab[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(16,38,29,.12)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.verdict{font-size:15px;font-weight:650;color:#fff;background:rgba(229,72,77,.9);border-radius:12px;padding:8px 12px;margin:0 0 12px;display:inline-block}
+.verdict.ok{background:rgba(47,211,154,.25);color:#8fe0bd}
+tr.tot td{font-weight:800;font-size:16px}
+.res tr.hl td{color:#ffd34a}
+.seg.three{grid-template-columns:1fr}
+.opt{font:inherit;color:inherit;background:#f7faf8;border:2px solid var(--line);border-radius:14px;padding:10px 8px;cursor:pointer;font-weight:750;font-size:16px;text-align:center}
+.seg.three .opt{display:flex;justify-content:space-between;align-items:center;text-align:left;padding:12px 14px;gap:10px}
+.opt small{display:block;color:var(--fog);font-size:13px;font-weight:500}
+.opt .r{font-weight:800;color:var(--route);font-size:13.5px;white-space:nowrap}
+.opt[aria-pressed=true]{border-color:var(--route);background:var(--mint)}
+.lbl{font-size:14px;font-weight:650;color:var(--fog);margin:2px 0 6px}
+.hintline{font-size:13.5px;color:var(--fog);margin:-6px 0 10px}
+.res{background:var(--ink);color:#fff;border:0}
+.res .step{color:#8fe0bd}
+.big{font-size:clamp(34px,10vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin:2px 0 4px}
+.big span{color:#8fe0bd}
+.res .sub{color:#b9cfc4;font-size:14.5px;margin:0 0 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:8px 0;border-top:1px solid rgba(255,255,255,.12)}
+td:last-child{text-align:right;font-weight:750;white-space:nowrap;padding-left:10px}
+.card:not(.res) td{border-top:1px solid var(--line)}
+.plan{background:var(--gold);color:var(--ink);border-radius:16px;padding:12px 14px;margin-top:12px}
+.plan b{display:block;font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.plan small{font-size:13.5px;font-weight:600}
+.tog{display:flex;align-items:center;gap:10px;font-weight:650;font-size:15px;margin:8px 0 2px}
+.tog input{width:22px;height:22px;accent-color:var(--route)}
+.bars{display:grid;gap:10px}
+.bar .t{display:flex;justify-content:space-between;font-size:14.5px;font-weight:650}
+.bar .t span:last-child{color:var(--fog);font-weight:600;white-space:nowrap;padding-left:8px}
+.track{height:12px;background:var(--mint);border-radius:8px;overflow:hidden;margin-top:4px}
+.track i{display:block;height:100%;background:var(--route);border-radius:8px}
+.btn{display:flex;justify-content:center;align-items:center;gap:8px;width:100%;font:inherit;font-weight:800;font-size:17px;border:0;border-radius:16px;padding:15px;cursor:pointer;text-decoration:none;background:var(--route);color:#fff;margin-top:14px}
+.note{font-size:13.5px;color:var(--fog);margin:10px 0 0}
+details{font-size:14.5px;color:var(--fog)}
+details summary{cursor:pointer;font-weight:700;color:var(--ink)}
+details li{margin:4px 0}
+footer{color:var(--fog);font-size:13px;margin-top:26px;border-top:1px solid var(--line);padding-top:14px}
+:focus-visible{outline:2px solid var(--route);outline-offset:3px;border-radius:8px}
+</style>
+
+</head>
+<body>
+<main>
+  <a class="back" href="/">← All free tools</a>
+  <h1>Is your <em>no-cost EMI</em> really free?</h1>
+  <p class="lead">The shop says 0% EMI. Your bank still charges interest, GST and a processing fee. See what you actually pay, before you tap "Confirm".</p>
+  <span class="safe">🔒 Runs on your phone. Nothing you type is sent or saved.</span>
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabNc" aria-selected="true" type="button">No-cost EMI</button>
+    <button class="tab" role="tab" id="tabEmi" aria-selected="false" type="button">Normal EMI</button>
+  </div>
+
+  <section class="card" aria-labelledby="s1">
+    <p class="step">Step 1</p>
+    <h2 id="s1">What are you buying?</h2>
+    <label class="f">Price (₹)
+      <input type="number" id="price" inputmode="numeric" min="500" max="10000000" step="100" value="60000">
+    </label>
+    <p class="lbl">Months</p>
+    <div class="seg" id="months" role="group" aria-label="Months"></div>
+  </section>
+
+  <section class="card" aria-labelledby="s2">
+    <p class="step">Step 2</p>
+    <h2 id="s2">What the EMI screen says</h2>
+    <div class="row2">
+      <label class="f">Interest (% a year)
+        <input type="number" id="rate" inputmode="decimal" min="0" max="60" step="0.5" value="16">
+      </label>
+      <label class="f">Processing fee (₹)
+        <input type="number" id="fee" inputmode="numeric" min="0" max="20000" step="1" value="299">
+      </label>
+    </div>
+    <p class="hintline">Find both on the bank's EMI screen or charges page before you confirm. 16% and ₹299 are only starting values (Axis Bank lists ₹299 + GST for shop EMI).</p>
+    <label class="f" id="cashWrap">Discount if you pay in full by UPI/cash (₹)
+      <input type="number" id="cash" inputmode="numeric" min="0" max="1000000" step="100" value="0">
+    </label>
+    <p class="hintline" id="cashHint">Ask the shop: "What's the price if I pay full now?" If it's lower, no-cost EMI makes you lose that discount.</p>
+  </section>
+
+  <section class="card res" aria-live="polite">
+    <p class="step" id="resStep">The truth</p>
+    <div class="big" id="total">—</div>
+    <p class="sub" id="totalSub"></p>
+    <p class="verdict" id="verdict"></p>
+    <table id="rows"></table>
+  </section>
+
+  <section class="card" aria-labelledby="s4">
+    <p class="step">How it works</p>
+    <h2 id="s4">Where the "free" goes</h2>
+    <div id="how"></div>
+    <button class="btn" id="share" type="button">📤 Send this to someone buying on EMI</button>
+    <p class="note" id="shareMsg" hidden></p>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>Rules & sources (checked 16 Dec 2026)</summary>
+      <ul>
+        <li>RBI (circular RBI/2013-14/292, 17 Sep 2013): "the very concept of zero percent interest is non-existent"; in 0% EMI schemes the interest is often hidden or passed on as a processing fee. <a href="https://www.rbi.org.in/scripts/NotificationUser.aspx?id=8461" rel="noopener">rbi.org.in</a></li>
+        <li>No-cost EMI: the seller gives a discount equal to the interest; the bank still charges interest, and 18% GST is charged on that interest. <a href="https://cleartax.in/s/gst-on-no-cost-emi" rel="noopener">ClearTax</a></li>
+        <li>GST applies to the interest, the processing fee and foreclosure charges; shop (merchant) EMI processing fee ₹299 + GST. <a href="https://www.axis.bank.in/docs/default-source/default-document-library/charges-applicable-on-credit-card-emi-transactions.pdf" rel="noopener">Axis Bank EMI charges</a>. Card services carry 18% GST (<a href="https://www.paisabazaar.com/credit-card/gst-on-credit-card-emi-interest/" rel="noopener">Paisabazaar</a>).</li>
+        <li>Maths: the EMI is a normal reducing-balance loan at the rate you type. For no-cost EMI the loan is set so that your EMIs add up to the price, and the gap is the shop's discount. Banks round a little differently, so expect a few rupees of difference.</li>
+        <li>Not included: late fees, foreclosure charges, and interest if you don't pay the full card bill. Always check your bank's own numbers.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer>Built with Claude for <a href="https://www.instagram.com/maddiee.makess/">@maddiee.makess</a> · free · nothing saved · <a href="/privacy.html">Privacy</a></footer>
+</main>
+<script>
+(() => {
+'use strict';
+const GST = 0.18;
+const MONTHS = [3, 6, 9, 12, 18, 24];
+const $ = id => document.getElementById(id);
+const state = { mode: 'nc', n: 6 };
+const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+const num = (id, lo, hi) => Math.max(lo, Math.min(hi, parseFloat($(id).value) || 0));
+
+function emiFor(P, i, n) { return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+function loanFor(E, i, n) { return i === 0 ? E * n : E * (1 - Math.pow(1 + i, -n)) / i; }
+
+function build() {
+  const g = $('months');
+  MONTHS.forEach(n => { const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.textContent = n + ' mo';
+    b.setAttribute('aria-pressed', n === state.n ? 'true' : 'false');
+    b.addEventListener('click', () => { state.n = n; g.querySelectorAll('.opt').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false')); calc(); });
+    g.appendChild(b); });
+  ['price', 'rate', 'fee', 'cash'].forEach(id => $(id).addEventListener('input', calc));
+  $('tabNc').addEventListener('click', () => setMode('nc'));
+  $('tabEmi').addEventListener('click', () => setMode('emi'));
+  $('share').addEventListener('click', share);
+}
+function setMode(m) {
+  state.mode = m; $('tabNc').setAttribute('aria-selected', m === 'nc'); $('tabEmi').setAttribute('aria-selected', m === 'emi');
+  $('cashWrap').hidden = $('cashHint').hidden = m !== 'nc'; calc();
+}
+
+let last = null;
+function calc() {
+  const price = num('price', 0, 1e7), r = num('rate', 0, 60), fee = num('fee', 0, 20000), cash = num('cash', 0, 1e6), n = state.n, i = r / 1200;
+  if (price < 100) { $('total').textContent = '—'; $('totalSub').textContent = 'Type the price.'; $('rows').innerHTML = ''; $('verdict').textContent = ''; $('how').innerHTML = ''; last = null; return; }
+  const feeGst = fee * GST;
+  if (state.mode === 'nc') {
+    const E = price / n, loan = loanFor(E, i, n), interest = price - loan, intGst = interest * GST;
+    const extra = intGst + fee + feeGst + Math.min(cash, price);
+    $('resStep').textContent = 'The truth about this "no-cost" EMI';
+    $('total').textContent = '+' + inr(extra);
+    $('totalSub').textContent = 'extra you pay over ' + n + ' months on a ' + inr(price) + ' price (' + (extra / price * 100).toFixed(1) + '% more)';
+    const v = $('verdict'); v.className = 'verdict' + (extra < 1 ? ' ok' : ''); v.textContent = extra < 1 ? '✓ Truly free with these numbers' : '✗ Not free';
+    $('rows').innerHTML =
+      '<tr><td>' + n + ' EMIs of ' + inr(E) + '</td><td>' + inr(price) + '</td></tr>' +
+      '<tr><td>Bank interest (hidden by shop discount)</td><td>' + inr(interest) + '</td></tr>' +
+      '<tr class="hl"><td>18% GST on that interest</td><td>+' + inr(intGst) + '</td></tr>' +
+      '<tr class="hl"><td>Processing fee</td><td>+' + inr(fee) + '</td></tr>' +
+      '<tr class="hl"><td>18% GST on the fee</td><td>+' + inr(feeGst) + '</td></tr>' +
+      (cash > 0 ? '<tr class="hl"><td>Cash/UPI discount you give up</td><td>+' + inr(Math.min(cash, price)) + '</td></tr>' : '') +
+      '<tr class="tot"><td>You really pay</td><td>' + inr(price + extra) + '</td></tr>';
+    $('how').innerHTML = '<p class="note" style="margin-top:0">The bank lends you <b>' + inr(loan) + '</b> at ' + r + '% a year. The shop knocks <b>' + inr(interest) +
+      '</b> off the price so the interest cancels out, and your EMIs still add up to ' + inr(price) + '. But GST is charged on that interest, and the fee is added on top.' +
+      (cash > 0 ? ' And paying in full would have saved you ' + inr(cash) + '.' : '') + '</p>';
+    last = { text: 'This "no-cost" EMI on a ' + inr(price) + ' buy actually costs ' + inr(extra) + ' extra (GST on interest + processing fee' + (cash > 0 ? ' + lost cash discount' : '') + ').' };
+  } else {
+    const E = emiFor(price, i, n), total = E * n, interest = total - price, intGst = interest * GST;
+    const extra = interest + intGst + fee + feeGst;
+    $('resStep').textContent = 'Your EMI';
+    $('total').textContent = inr(E) + '/month';
+    $('totalSub').textContent = n + ' months at ' + r + '% a year on ' + inr(price);
+    const v = $('verdict'); v.className = 'verdict'; v.textContent = 'You pay ' + inr(extra) + ' more than the price';
+    $('rows').innerHTML =
+      '<tr><td>Interest</td><td>+' + inr(interest) + '</td></tr>' +
+      '<tr class="hl"><td>18% GST on interest</td><td>+' + inr(intGst) + '</td></tr>' +
+      '<tr class="hl"><td>Processing fee + 18% GST</td><td>+' + inr(fee + feeGst) + '</td></tr>' +
+      '<tr class="tot"><td>Total you pay</td><td>' + inr(price + extra) + '</td></tr>';
+    $('how').innerHTML = '<p class="note" style="margin-top:0">Each month part of your EMI pays interest on what you still owe, and 18% GST is added on that interest. Shorter tenure = less interest.</p>';
+    last = { text: 'EMI on ' + inr(price) + ' for ' + n + ' months at ' + r + '%: ' + inr(E) + '/month, ' + inr(extra) + ' more than the price in total.' };
+  }
+}
+
+async function share() {
+  if (!last) return;
+  const url = 'https://paisamap.online/emi-truth/', text = last.text + ' Check yours free:', msg = $('shareMsg');
+  try {
+    if (navigator.share) { await navigator.share({ title: 'No-Cost EMI Truth', text, url }); return; }
+    await navigator.clipboard.writeText(text + ' ' + url); msg.textContent = 'Copied. Paste it in WhatsApp.'; msg.hidden = false;
+  } catch (e) { if (e && e.name === 'AbortError') return; msg.textContent = text + ' ' + url; msg.hidden = false; }
+}
+
+build(); calc();
+})();
+</script>
+</body>
+</html>

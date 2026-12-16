@@ -1,5 +1,13 @@
 [
  {
+  "slug": "emi-truth",
+  "emoji": "💳",
+  "name": "No-Cost EMI Truth",
+  "line": "Is 0% EMI really free? See the GST on interest, the processing fee and the cash discount you give up. Plus a normal EMI calculator.",
+  "tag": "Money",
+  "added": "2026-12-16"
+ },
+ {
   "slug": "ghar-kharcha",
   "emoji": "🏠",
   "name": "Ghar Kharcha",
